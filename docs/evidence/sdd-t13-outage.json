@@ -1,0 +1,11 @@
+{
+  "task": "T-13",
+  "result": "PASS",
+  "checks": [
+    "Actual cache container stopped",
+    "While stopped: HTTP catalogue/account, committed edit, self-assessment and test answer PASS",
+    "Valkey recovered: latest committed catalogue cached, no stale data"
+  ],
+  "temporary_database_removed": true,
+  "cache_running_again": true
+}
