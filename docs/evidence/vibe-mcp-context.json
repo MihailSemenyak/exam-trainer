@@ -1,0 +1,34 @@
+[
+  {
+    "tool": "list_documents",
+    "arguments": {},
+    "content": [
+      "{\n  \"track\": \"vibe\",\n  \"documents\": [\n    {\n      \"id\": \"assignment\",\n      \"path\": \"docs/assignment.md\",\n      \"exists\": true\n    },\n    {\n      \"id\": \"brief\",\n      \"path\": \"docs/product-brief.md\",\n      \"exists\": true\n    },\n    {\n      \"id\": \"instructions\",\n      \"path\": \"vibe/AGENTS.md\",\n      \"exists\": true\n    },\n    {\n      \"id\": \"report\",\n      \"path\": \"docs/vibe-report.md\",\n      \"exists\": true\n    }\n  ]\n}"
+    ]
+  },
+  {
+    "tool": "project_status",
+    "arguments": {},
+    "content": [
+      "{\n  \"track\": \"vibe\",\n  \"documents\": {\n    \"assignment\": true,\n    \"brief\": true,\n    \"instructions\": true,\n    \"report\": true\n  },\n  \"implementation_present\": false\n}"
+    ]
+  },
+  {
+    "tool": "read_document",
+    "arguments": {
+      "name": "brief"
+    },
+    "content": [
+      "# Экзаменатор — общий функционал\n\nПользователь готовится к экзамену по предметам и темам. Он регистрируется,\nпросматривает карточки «вопрос — ответ», раскрывает ответ и отмечает «Знаю» или\n«Повторить». В режиме теста выбирает варианты ответов и видит итог. Прогресс\nсохраняется отдельно для каждого пользователя. Материалами управляет администратор\nчерез Django Admin. Для демонстрации есть готовый набор учебных данных.\n\nЭти сценарии общие для двух версий. Конкретные правила подсчёта, модель данных\nи критерии приёмки определяются в ходе соответствующего процесса разработки.\nЭтот документ не является предварительной SDD-спецификацией вайб-версии.\n\n"
+    ]
+  },
+  {
+    "tool": "read_document",
+    "arguments": {
+      "name": "instructions"
+    },
+    "content": [
+      "# Вайб-версия\n\nРазрабатывать итерациями по `../docs/product-brief.md`. Не создавать предварительно\nполный комплект SDD-документов. Записывать запросы, результаты и исправления в\n`../docs/vibe-report.md` по мере фактической работы. Django + PostgreSQL,\nDocker Compose, отдельная БД и порт 8000. Приложение пока не реализовано.\n\n"
+    ]
+  }
+]
