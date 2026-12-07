@@ -1,0 +1,51 @@
+{
+  "task": "T-05",
+  "result": "PASS",
+  "database_engine": "PostgreSQL",
+  "isolated_database": "sdd_t05_786396a30ded48eb",
+  "measurements": {
+    "empty_catalog": {
+      "queries": 1,
+      "sql": [
+        "SELECT \"learning_subject\".\"id\" AS \"id\", \"learning_subject\".\"title\" AS \"title\", \"learning_subject\".\"description\" AS \"description\" FROM \"learning_subject\" ORDER BY 2 ASC, \"learning_subject\".\"id\" ASC"
+      ]
+    },
+    "catalog_1_topic": {
+      "queries": 2,
+      "sql": [
+        "SELECT \"learning_subject\".\"id\" AS \"id\", \"learning_subject\".\"title\" AS \"title\", \"learning_subject\".\"description\" AS \"description\" FROM \"learning_subject\" ORDER BY 2 ASC, \"learning_subject\".\"id\" ASC",
+        "SELECT \"learning_topic\".\"id\" AS \"id\", \"learning_topic\".\"subject_id\" AS \"subject_id\", \"learning_topic\".\"title\" AS \"title\", \"learning_topic\".\"description\" AS \"description\", COUNT(\"learning_learningquestion\".\"id\") AS \"question_count\" FROM \"learning_topic\" LEFT OUTER JOIN \"learning_learningquestion\" ON (\"learning_topic\".\"id\" = \"learning_learningquestion\".\"topic_id\") GROUP BY 1 ORDER BY 3 ASC, \"learning_topic\".\"id\" ASC"
+      ]
+    },
+    "catalog_30_topics": {
+      "queries": 2,
+      "sql": [
+        "SELECT \"learning_subject\".\"id\" AS \"id\", \"learning_subject\".\"title\" AS \"title\", \"learning_subject\".\"description\" AS \"description\" FROM \"learning_subject\" ORDER BY 2 ASC, \"learning_subject\".\"id\" ASC",
+        "SELECT \"learning_topic\".\"id\" AS \"id\", \"learning_topic\".\"subject_id\" AS \"subject_id\", \"learning_topic\".\"title\" AS \"title\", \"learning_topic\".\"description\" AS \"description\", COUNT(\"learning_learningquestion\".\"id\") AS \"question_count\" FROM \"learning_topic\" LEFT OUTER JOIN \"learning_learningquestion\" ON (\"learning_topic\".\"id\" = \"learning_learningquestion\".\"topic_id\") GROUP BY 1 ORDER BY 3 ASC, \"learning_topic\".\"id\" ASC"
+      ]
+    },
+    "search_30_topics": {
+      "queries": 2,
+      "sql": [
+        "SELECT \"learning_subject\".\"id\" AS \"id\", \"learning_subject\".\"title\" AS \"title\", \"learning_subject\".\"description\" AS \"description\" FROM \"learning_subject\" ORDER BY 2 ASC, \"learning_subject\".\"id\" ASC",
+        "SELECT \"learning_topic\".\"id\" AS \"id\", \"learning_topic\".\"subject_id\" AS \"subject_id\", \"learning_topic\".\"title\" AS \"title\", \"learning_topic\".\"description\" AS \"description\", COUNT(\"learning_learningquestion\".\"id\") AS \"question_count\" FROM \"learning_topic\" LEFT OUTER JOIN \"learning_learningquestion\" ON (\"learning_topic\".\"id\" = \"learning_learningquestion\".\"topic_id\") GROUP BY 1 ORDER BY 3 ASC, \"learning_topic\".\"id\" ASC"
+      ]
+    },
+    "topic_1_question": {
+      "queries": 2,
+      "sql": [
+        "SELECT \"learning_topic\".\"id\", \"learning_topic\".\"subject_id\", \"learning_topic\".\"title\", \"learning_topic\".\"description\", \"learning_subject\".\"id\", \"learning_subject\".\"title\", \"learning_subject\".\"description\" FROM \"learning_topic\" INNER JOIN \"learning_subject\" ON (\"learning_topic\".\"subject_id\" = \"learning_subject\".\"id\") WHERE \"learning_topic\".\"id\" = 1 LIMIT 21",
+        "SELECT \"learning_learningquestion\".\"id\" AS \"id\", \"learning_learningquestion\".\"prompt\" AS \"prompt\", \"learning_learningquestion\".\"position\" AS \"position\" FROM \"learning_learningquestion\" WHERE \"learning_learningquestion\".\"topic_id\" = 1 ORDER BY 3 ASC, \"learning_learningquestion\".\"id\" ASC"
+      ]
+    },
+    "topic_30_questions": {
+      "queries": 2,
+      "sql": [
+        "SELECT \"learning_topic\".\"id\", \"learning_topic\".\"subject_id\", \"learning_topic\".\"title\", \"learning_topic\".\"description\", \"learning_subject\".\"id\", \"learning_subject\".\"title\", \"learning_subject\".\"description\" FROM \"learning_topic\" INNER JOIN \"learning_subject\" ON (\"learning_topic\".\"subject_id\" = \"learning_subject\".\"id\") WHERE \"learning_topic\".\"id\" = 1 LIMIT 21",
+        "SELECT \"learning_learningquestion\".\"id\" AS \"id\", \"learning_learningquestion\".\"prompt\" AS \"prompt\", \"learning_learningquestion\".\"position\" AS \"position\" FROM \"learning_learningquestion\" WHERE \"learning_learningquestion\".\"topic_id\" = 1 ORDER BY 3 ASC, \"learning_learningquestion\".\"id\" ASC"
+      ]
+    }
+  },
+  "scope": "Anonymous full HTTP render, no cache; latency benchmark remains T-16",
+  "temporary_database_removed": true
+}

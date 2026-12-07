@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Предметы и темы · Экзаменатор{% endblock %}
+{% block body_class %}catalog-layout{% endblock %}
+{% block content %}
+<section class="catalog-intro">
+  <p class="wordmark">ВАША БИБЛИОТЕКА ЗНАНИЙ</p>
+  <h1>Выберите тему.<br>Сделайте шаг вперёд.</h1>
+  <p class="catalog-lead">Все вопросы по предметам — в одном месте. Начните с того, что хотите понять лучше.</p>
+</section>
+<form class="catalog-search" method="get" role="search">
+  {{ form.q.label_tag }}
+  <div class="search-controls">{{ form.q }}<button class="button">Найти</button></div>
+  {% if form.q.errors %}<div class="form-errors" role="alert">{{ form.q.errors }}</div>{% endif %}
+  {% if query or invalid_query %}<a class="search-reset" href="{% url 'home' %}">Сбросить поиск</a>{% endif %}
+</form>
+{% if invalid_query %}
+  <section class="empty-state"><h2>Проверьте поисковый запрос</h2><p>Введите не более 100 символов.</p></section>
+{% else %}
+  <div class="catalog-summary"><h2>{% if query %}Результаты поиска{% else %}Предметы{% endif %}</h2><span>Тем: {{ topic_count }} · Вопросов: {{ question_count }}</span></div>
+  {% for subject in subjects %}
+    <section class="subject-section">
+      <div class="subject-title"><h3>{{ subject.title }}</h3>{% if subject.description %}<p>{{ subject.description }}</p>{% endif %}</div>
+      <div class="catalog-grid">
+        {% for topic in subject.topics %}
+          <a class="catalog-card" href="{% url 'topic' topic.id %}">
+            <span class="topic-index">{{ forloop.counter|stringformat:'02d' }}</span>
+            <h4>{{ topic.title }}</h4><p>{{ topic.description|default:'Познакомьтесь с вопросами этой темы.' }}</p>
+            <span class="card-bottom"><span>Вопросов: {{ topic.question_count }}</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+          </a>
+        {% empty %}<p class="subject-empty">В этом предмете пока нет тем.</p>{% endfor %}
+      </div>
+    </section>
+  {% empty %}
+    <section class="empty-state"><h3>{% if query %}Ничего не найдено{% else %}Предметы пока не добавлены{% endif %}</h3>
+      <p>{% if query %}По запросу «{{ query }}» нет подходящих предметов или тем. Попробуйте другое название.{% else %}Учебные материалы появятся здесь после добавления администратором.{% endif %}</p>
+    </section>
+  {% endfor %}
+{% endif %}
+{% endblock %}

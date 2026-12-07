@@ -1,9 +1,0 @@
-{% extends 'base.html' %}
-{% block content %}
-  <p class="wordmark">ПОДГОТОВКА К ЭКЗАМЕНУ</p>
-  <h1>Место для<br>новых знаний.</h1>
-  <p>Карточки, практика и ваш личный прогресс.</p>
-  {% if user.is_authenticated %}<a class="button" href="{% url 'account' %}">Перейти в аккаунт →</a>
-  {% else %}<a class="button" href="{% url 'register' %}">Создать аккаунт →</a>{% endif %}
-  <p class="notice">Учебные разделы появятся здесь после следующего этапа разработки.</p>
-{% endblock %}

@@ -6,10 +6,11 @@
   <title>{% block title %}Экзаменатор{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'shell.css' %}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="site-header">
     <a class="wordmark" href="{% url 'home' %}">ЭКЗАМЕНАТОР</a>
     <nav aria-label="Аккаунт">
+      <a href="{% url 'home' %}">Предметы</a>
       {% if user.is_authenticated %}
         <a href="{% url 'account' %}">Мой аккаунт</a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button">Выйти</button></form>

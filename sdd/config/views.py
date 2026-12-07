@@ -7,16 +7,10 @@ import sys
 from django.conf import settings
 from django.db import connection
 from django.http import JsonResponse
-from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 logger = logging.getLogger(__name__)
-
-
-@require_GET
-def home(request):
-    return render(request, "home.html")
 
 
 @never_cache

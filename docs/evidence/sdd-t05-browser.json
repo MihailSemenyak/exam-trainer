@@ -1,0 +1,13 @@
+{
+  "task": "T-05",
+  "result": "PASS",
+  "browser": "Microsoft Edge / Playwright",
+  "checks": [
+    "Guest catalogue: 3 topics, 3 questions, desktop/mobile without horizontal overflow",
+    "Topic: ordered public question list, no answers in HTML",
+    "Search form: Cyrillic case-insensitive topic match",
+    "Empty search, subject without topics, long description on mobile and topic without questions"
+  ],
+  "page_errors": [],
+  "temporary_materials_removed": true
+}

@@ -2,13 +2,15 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
-from .views import home, readiness
+from .views import readiness
 from .accounts import account, register
+from learning.views import catalog, topic
 
 admin.site.site_header = "Экзаменатор — управление"
 
 urlpatterns = [
-    path("", home, name="home"),
+    path("", catalog, name="home"),
+    path("topics/<int:pk>/", topic, name="topic"),
     path("health/", readiness, name="readiness"),
     path("admin/", admin.site.urls),
     path("accounts/register/", register, name="register"),
