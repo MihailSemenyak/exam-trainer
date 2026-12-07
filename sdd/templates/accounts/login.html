@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Вход · Экзаменатор{% endblock %}
+{% block content %}
+  <p class="wordmark">ВАШ УЧЕБНЫЙ МАРШРУТ</p><h1>Продолжим?</h1>
+  <p>Войдите в свой аккаунт.</p>
+  <form method="post" class="account-form">{% csrf_token %}
+    {% include 'accounts/form_fields.html' %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="button" type="submit">Войти</button>
+  </form>
+  <p>Первый раз здесь? <a href="{% url 'register' %}">Создать аккаунт</a></p>
+{% endblock %}

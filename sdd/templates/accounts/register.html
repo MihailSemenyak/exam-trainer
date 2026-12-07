@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация · Экзаменатор{% endblock %}
+{% block content %}
+  <p class="wordmark">ПЕРВЫЙ ШАГ</p><h1>Начнём учиться.</h1>
+  <p>Создайте аккаунт, чтобы сохранять свои отметки и результаты.</p>
+  <form method="post" class="account-form">{% csrf_token %}
+    {% include 'accounts/form_fields.html' %}
+    <button class="button" type="submit">Создать аккаунт</button>
+  </form>
+  <p>Уже зарегистрированы? <a href="{% url 'login' %}">Войти</a></p>
+{% endblock %}

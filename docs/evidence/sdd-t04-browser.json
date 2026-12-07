@@ -1,0 +1,15 @@
+{
+  "task": "T-04",
+  "result": "PASS",
+  "browser": "Microsoft Edge / Playwright",
+  "checks": [
+    "Registration form: desktop/mobile 390px, labels, no horizontal overflow",
+    "Browser registration creates session and opens protected account",
+    "GET logout and POST without CSRF rejected; session preserved",
+    "CSRF logout, guest redirect and login return work in real browser",
+    "External next ignored after browser login",
+    "Two browser contexts keep independent account sessions"
+  ],
+  "page_errors": [],
+  "temporary_accounts_removed": true
+}

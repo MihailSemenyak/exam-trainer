@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Мой аккаунт · Экзаменатор{% endblock %}
+{% block content %}
+  <p class="wordmark">ЛИЧНОЕ ПРОСТРАНСТВО</p><h1>Здравствуйте,<br><span class="account-name">{{ user.username }}</span>.</h1>
+  <p>Вы вошли в свой аккаунт. Отметки карточек и результаты тестов появятся здесь
+    после подключения учебных разделов.</p>
+  <p class="notice">Для выхода используйте кнопку «Выйти» в меню аккаунта.</p>
+{% endblock %}

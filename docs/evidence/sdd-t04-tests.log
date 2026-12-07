@@ -1,0 +1,16 @@
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.EXE compose config --quiet
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.EXE compose exec -T web python manage.py check
+System check identified no issues (0 silenced).
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.EXE compose exec -T web python manage.py makemigrations --check --dry-run
+No changes detected
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.EXE compose exec -T web python manage.py test --noinput
+Creating test database for alias 'default'...
+Found 67 test(s).
+System check identified no issues (0 silenced).
+............................Database readiness check unavailable
+.......................................
+----------------------------------------------------------------------
+Ran 67 tests in 11.561s
+
+OK
+Destroying test database for alias 'default'...
