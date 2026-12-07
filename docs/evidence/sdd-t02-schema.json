@@ -1,0 +1,39 @@
+{
+  "task": "T-02",
+  "result": "PASS",
+  "database_engine": "PostgreSQL",
+  "isolated_database": "sdd_t02_4d73b7ea85b24b33",
+  "initial_tables": [],
+  "migrated": {
+    "models": [
+      "Subject",
+      "Topic",
+      "LearningQuestion",
+      "AnswerOption",
+      "SelfAssessment",
+      "CatalogEpoch",
+      "Attempt",
+      "AttemptTask",
+      "AttemptResponse"
+    ],
+    "tables": [
+      "learning_subject",
+      "learning_topic",
+      "learning_learningquestion",
+      "learning_answeroption",
+      "learning_selfassessment",
+      "learning_catalogepoch",
+      "assessment_attempt",
+      "assessment_attempttask",
+      "assessment_attemptresponse"
+    ],
+    "epoch": {
+      "id": 1,
+      "revision": 0
+    },
+    "unapplied_migrations": 0
+  },
+  "repeated_migrate": "PASS",
+  "epoch_reverse_reapply": "PASS",
+  "temporary_database_removed": true
+}

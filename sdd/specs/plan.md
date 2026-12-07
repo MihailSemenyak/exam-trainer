@@ -30,7 +30,7 @@
 | LearningQuestion | topic, prompt, answer, explanation, position | Непустые prompt/answer, position ≥ 0; порядок position, pk |
 | AnswerOption | question, text, position, correct | Текст до 500, position ≥ 0; при наличии 2–6 вариантов, один правильный |
 | SelfAssessment | user, question, status, changed_at | UNIQUE(user, question), CHECK status IN (known, repeat) |
-| Attempt | UUID, user, topic nullable, topic_label, created_at, finished_at nullable | Владелец обязателен, число заданий > 0 обеспечивается сервисом создания |
+| Attempt | UUID, user, topic nullable, topic_label до 300 символов, created_at, finished_at nullable | Владелец обязателен, завершение не раньше создания; число заданий > 0 обеспечивается сервисом создания |
 | AttemptTask | attempt, ordinal, prompt_copy, options JSON, correct_key, explanation_copy, source nullable | UNIQUE(attempt, ordinal); приватный ключ правильного ответа никогда не сериализуется в шаг |
 | AttemptResponse | task OneToOne, chosen_key, correct, answered_at | Не более одного ответа на задание, ключ принадлежит снимку вариантов |
 | CatalogEpoch | singleton id=1, revision | Строка создаётся миграцией, целое неотрицательное поколение кеша |
@@ -43,6 +43,14 @@ AnswerOption. JSON содержит только подписи и ключи; �
 вопрос → варианты и самооценка CASCADE; source задания и topic попытки SET_NULL;
 пользователь → свои отметки и попытки CASCADE. Непустые контейнеры не удаляются
 неявным каскадом. Связанные изменения происходят в одной транзакции.
+
+Уточнения T-02: непустые обязательные тексты и неотрицательные позиции защищены
+CHECK в PostgreSQL, ordinal задания начинается с 1. Начальная строка CatalogEpoch
+создаётся отдельной обратимой data migration через historical model и alias БД.
+Снимок options имеет структуру списка 2–6 объектов {key, text}, ключи до 40 символов
+уникальны, тексты до 500. Структура JSON, принадлежность ключа и соответствие оценки
+проверяются full_clean, а не CHECK по нескольким таблицам; save() не вызывает
+full_clean автоматически. Будущие сервисы обязаны валидировать эти правила.
 
 Количество и ровно один правильный вариант — межстрочный инвариант: сервис и
 админская inline-форма проверяют полный итоговый набор до записи, под блокировкой
