@@ -1,0 +1,43 @@
+{
+  "task": "T-01",
+  "result": "PASS",
+  "project": "exam-sdd",
+  "database_volume": "exam-sdd_postgres_data",
+  "web_binding": "127.0.0.1:8001",
+  "private_services": [
+    "db",
+    "cache"
+  ],
+  "migration_service_exit_code": 0,
+  "non_root_web": true,
+  "runtime": {
+    "debug": false,
+    "database_engine": "django.db.backends.postgresql",
+    "database_name": "exam_sdd",
+    "cache_backend": "django.core.cache.backends.redis.RedisCache",
+    "cache_roundtrip": true,
+    "packages": {
+      "Django": "5.2.20",
+      "gunicorn": "25.3.0",
+      "psycopg": "3.3.9",
+      "redis": "8.2.0",
+      "whitenoise": "6.12.0"
+    }
+  },
+  "http": {
+    "home": 200,
+    "health": 200,
+    "stylesheet": 200
+  },
+  "cache_stopped": {
+    "home": 200,
+    "health": 200
+  },
+  "database_stopped": {
+    "health": 503,
+    "details_disclosed": false,
+    "response_seconds": 4.015
+  },
+  "services_restored": true,
+  "scope": "Infrastructure only; catalogue cache invalidation and user scenarios not implemented"
+}

@@ -1,0 +1,5 @@
+{
+  "volume": "exam-sdd_postgres_data",
+  "docker_engine_ready": true,
+  "existed_before_first_launch": false
+}

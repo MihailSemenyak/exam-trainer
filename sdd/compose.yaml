@@ -1,0 +1,61 @@
+name: exam-sdd
+
+x-application: &application
+  image: exam-sdd-app:local
+  build:
+    context: .
+  env_file:
+    - .env
+  environment:
+    DB_HOST: db
+    DB_PORT: "5432"
+  init: true
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-exam_sdd}
+      POSTGRES_USER: ${POSTGRES_USER:-exam_sdd}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env with harness/init_env.py sdd}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  cache:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  migrate:
+    <<: *application
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    <<: *application
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      cache:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=6)"]
+      interval: 10s
+      timeout: 7s
+      start_period: 15s
+      retries: 20
+
+volumes:
+  postgres_data:
