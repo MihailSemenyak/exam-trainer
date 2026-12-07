@@ -1,5 +1,5 @@
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
@@ -7,6 +7,7 @@ from assessment.models import Attempt
 from .models import AnswerOption, LearningQuestion, SelfAssessment, Subject, Topic
 
 
+@override_settings(CATALOG_CACHE_ENABLED=False)
 class CatalogPageTests(TestCase):
     def materials(self):
         subject = Subject.objects.create(title="Физика", description="Основы")

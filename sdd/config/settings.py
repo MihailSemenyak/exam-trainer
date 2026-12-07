@@ -1,6 +1,10 @@
 """Runtime configuration. All credentials are supplied by the environment."""
 import os
+import sys
+import uuid
 from pathlib import Path
+from redis.backoff import NoBackoff
+from redis.retry import Retry
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
@@ -56,8 +60,11 @@ CACHES = {"default": {
     "LOCATION": os.environ.get("VALKEY_URL", "redis://cache:6379/0"),
     "KEY_PREFIX": "exam:sdd",
     "TIMEOUT": 60,
-    "OPTIONS": {"socket_connect_timeout": 0.3, "socket_timeout": 0.3},
+    "OPTIONS": {"socket_connect_timeout": 0.3, "socket_timeout": 0.3,
+                "retry": Retry(NoBackoff(), 0)},
 }}
+CATALOG_CACHE_ENABLED = os.environ.get("CATALOG_CACHE_ENABLED", "1") == "1"
+CATALOG_CACHE_NAMESPACE = ("tests-" + uuid.uuid4().hex) if "test" in sys.argv else os.environ.get("CATALOG_CACHE_NAMESPACE", "catalog")
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{validator}"}
     for validator in ["UserAttributeSimilarityValidator", "MinimumLengthValidator",

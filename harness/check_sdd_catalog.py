@@ -39,7 +39,7 @@ def measure(path, **params):
         response=client.get(path, params)
     assert response.status_code==200
     return {'queries':len(captured),'sql':[row['sql'] for row in captured]},response
-with override_settings(ALLOWED_HOSTS=['testserver']):
+with override_settings(ALLOWED_HOSTS=['testserver'],CATALOG_CACHE_ENABLED=False):
     empty,response=measure('/')
     assert 'Предметы пока не добавлены' in response.content.decode()
     with catalog_write():

@@ -5,6 +5,11 @@ from .models import Subject, Topic
 
 
 def catalog_snapshot():
+    from .catalog_cache import read_catalog
+    return read_catalog()
+
+
+def database_snapshot():
     subjects = list(Subject.objects.order_by("title", "pk").values("id", "title", "description"))
     if not subjects:
         return []
