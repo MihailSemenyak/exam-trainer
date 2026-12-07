@@ -1,0 +1,28 @@
+{
+  "task": "T-15",
+  "result": "PASS",
+  "project": "exam-sdd-verify-226406018d",
+  "port": 18001,
+  "checks": [
+    "Fresh dedicated Compose project/volume: migrations and health PASS",
+    "seed_demo twice: 2 subjects / 4 topics / 12 questions, no duplicate materials",
+    "DEBUG=false HTTP catalogue and collected static CSS PASS",
+    "User, repeat mark, unfinished 3-task attempt and first response persist across db/web restart",
+    "Dashboard and resume question 2 after restart PASS"
+  ],
+  "before": {
+    "user": 1,
+    "question": 7,
+    "attempt": "2f7350ec-66a6-48f1-a4cd-b42e334acf82",
+    "responses": 1,
+    "status": "repeat"
+  },
+  "after": {
+    "user": 1,
+    "question": 7,
+    "attempt": "2f7350ec-66a6-48f1-a4cd-b42e334acf82",
+    "responses": 1,
+    "status": "repeat"
+  },
+  "dedicated_project_and_volume_removed": true
+}
