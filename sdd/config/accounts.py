@@ -2,6 +2,8 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.db import IntegrityError, transaction
+from django.core.paginator import Paginator
+from django.db.models import Count, Q
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
@@ -34,4 +36,19 @@ def register(request):
 @login_required
 @require_GET
 def account(request):
-    return render(request, "accounts/account.html")
+    from assessment.services import percentage
+    from learning.models import LearningQuestion, SelfAssessment
+
+    marks = SelfAssessment.objects.filter(user=request.user)
+    counts = marks.aggregate(known=Count("pk", filter=Q(status="known")),
+                             repeat=Count("pk", filter=Q(status="repeat")))
+    counts["unmarked"] = max(0, LearningQuestion.objects.count() - counts["known"] - counts["repeat"])
+    marked = Paginator(marks.select_related("question__topic__subject").order_by("-changed_at", "-pk"), 20).get_page(
+        request.GET.get("marks_page"))
+    attempts = request.user.assessment_attempts.annotate(
+        total=Count("tasks", distinct=True),
+        score=Count("tasks", distinct=True, filter=Q(tasks__response__correct=True)))
+    attempted = Paginator(attempts.order_by("-created_at", "pk"), 20).get_page(request.GET.get("attempts_page"))
+    for attempt in attempted:
+        attempt.percent = percentage(attempt.score, attempt.total) if attempt.finished_at else None
+    return render(request, "accounts/account.html", {"counts": counts, "marks": marked, "attempts": attempted})

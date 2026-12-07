@@ -1,8 +1,17 @@
 {% extends 'base.html' %}
 {% block title %}Мой аккаунт · Экзаменатор{% endblock %}
+{% block body_class %}catalog-layout{% endblock %}
 {% block content %}
   <p class="wordmark">ЛИЧНОЕ ПРОСТРАНСТВО</p><h1>Здравствуйте,<br><span class="account-name">{{ user.username }}</span>.</h1>
-  <p>Вы вошли в свой аккаунт. Отметки карточек и результаты тестов появятся здесь
-    после подключения учебных разделов.</p>
+  <h2>Самооценка</h2>
+  <dl class="practice-summary"><div><dt>Знаю</dt><dd>{{ counts.known }}</dd></div><div><dt>Повторить</dt><dd>{{ counts.repeat }}</dd></div><div><dt>Без отметки</dt><dd>{{ counts.unmarked }}</dd></div></dl>
+  <ul class="dashboard-list">{% for mark in marks %}<li><a href="{% url 'card' mark.question_id %}">{{ mark.question.prompt }}</a><span>{{ mark.get_status_display }} · {{ mark.question.topic }}</span></li>
+  {% empty %}<li>Вы пока не отмечали карточки.</li>{% endfor %}</ul>
+  {% if marks.has_other_pages %}<nav class="pagination" aria-label="Страницы отметок">{% if marks.has_previous %}<a href="?marks_page={{ marks.previous_page_number }}&amp;attempts_page={{ attempts.number }}">← Назад</a>{% endif %}<span>{{ marks.number }} / {{ marks.paginator.num_pages }}</span>{% if marks.has_next %}<a href="?marks_page={{ marks.next_page_number }}&amp;attempts_page={{ attempts.number }}">Дальше →</a>{% endif %}</nav>{% endif %}
+  <h2>Мои тесты</h2>
+  <ul class="dashboard-list">{% for attempt in attempts %}<li><span>{{ attempt.topic_label }} · {{ attempt.created_at|date:'d.m.Y H:i' }}</span>
+  {% if attempt.finished_at %}<a href="{% url 'attempt_result' attempt.pk %}">Результат: {{ attempt.score }} из {{ attempt.total }} · {{ attempt.percent }}%</a>
+  {% else %}<a href="{% url 'attempt' attempt.pk %}">Продолжить тест</a>{% endif %}</li>{% empty %}<li>Вы ещё не начинали тесты.</li>{% endfor %}</ul>
+  {% if attempts.has_other_pages %}<nav class="pagination" aria-label="Страницы тестов">{% if attempts.has_previous %}<a href="?attempts_page={{ attempts.previous_page_number }}&amp;marks_page={{ marks.number }}">← Назад</a>{% endif %}<span>{{ attempts.number }} / {{ attempts.paginator.num_pages }}</span>{% if attempts.has_next %}<a href="?attempts_page={{ attempts.next_page_number }}&amp;marks_page={{ marks.number }}">Дальше →</a>{% endif %}</nav>{% endif %}
   <p class="notice">Для выхода используйте кнопку «Выйти» в меню аккаунта.</p>
 {% endblock %}
