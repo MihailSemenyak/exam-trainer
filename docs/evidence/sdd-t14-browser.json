@@ -1,0 +1,15 @@
+{
+  "task": "T-14",
+  "result": "PASS",
+  "browser": "Microsoft Edge / Playwright",
+  "checks": [
+    "Two real registrations, separate sessions and isolated dashboard",
+    "Catalogue search → keyboard card reveal → known/repeat update",
+    "Start test → one answer → logout/login → resume next question",
+    "Foreign attempt GET/POST 404; private correct_key/explanation absent before result",
+    "One correct/one incorrect → 50% and snapshot explanations",
+    "390/1440px screenshots; no mobile overflow, page errors or HTTP 5xx"
+  ],
+  "page_errors": [],
+  "temporary_accounts_and_materials_removed": true
+}
