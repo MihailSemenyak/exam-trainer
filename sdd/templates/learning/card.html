@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Карточка · {{ question.topic.title }}{% endblock %}
+{% block body_class %}catalog-layout{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'topic' question.topic_id %}">← {{ question.topic.title }}</a>
+<p class="wordmark">Тренировка · {{ question.topic.subject.title }}</p>
+<h1 class="card-prompt">{{ question.prompt }}</h1>
+{% if assessment %}<p class="current-mark">Ваша отметка: {{ assessment.get_status_display }}</p>{% endif %}
+{% if revealed %}
+<section class="card-answer" aria-labelledby="answer-heading"><h2 id="answer-heading">Ответ</h2>
+<div class="material-text">{{ question.answer|linebreaksbr }}</div>
+{% if question.explanation %}<h3>Пояснение</h3><div class="material-text">{{ question.explanation|linebreaksbr }}</div>{% endif %}
+</section>
+{% else %}<p class="catalog-lead">Вспомните ответ, затем проверьте себя.</p>
+<a class="button" href="{% url 'card' question.pk %}?reveal=1">Показать ответ</a>{% endif %}
+{% if form.errors %}<div class="form-errors" role="alert">{{ form.errors }}</div>{% endif %}
+{% if revealed or form.errors %}
+<form class="assessment-actions" action="{% url 'assessment' question.pk %}?reveal=1" method="post">
+{% csrf_token %}<button class="button" name="status" value="known">Знаю</button>
+<button class="button secondary-button" name="status" value="repeat">Повторить</button>
+</form>{% endif %}
+<p><a href="{{ next_url }}">Дальше без отметки →</a></p>
+{% endblock %}

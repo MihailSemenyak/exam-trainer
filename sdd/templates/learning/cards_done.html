@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Тренировка · {{ topic.title }}{% endblock %}
+{% block body_class %}catalog-layout{% endblock %}
+{% block content %}
+<p class="wordmark">{{ topic.subject.title }} · {{ topic.title }}</p>
+{% if empty %}<h1>В этой теме пока нет вопросов</h1><p>Выберите другую тему для тренировки.</p>
+{% else %}<h1>Карточки темы закончились</h1><p>Ваши текущие отметки сохранены. Вы можете вернуться к любому вопросу и изменить самооценку.</p>
+<dl class="practice-summary"><div><dt>Знаю</dt><dd>{{ known }}</dd></div><div><dt>Повторить</dt><dd>{{ repeat }}</dd></div><div><dt>Без отметки</dt><dd>{{ unmarked }}</dd></div></dl>
+<p><a href="{% url 'cards' topic.pk %}">Пройти ещё раз</a></p>{% endif %}
+<a class="button" href="{% url 'topic' topic.pk %}">Вернуться к теме</a>
+{% endblock %}

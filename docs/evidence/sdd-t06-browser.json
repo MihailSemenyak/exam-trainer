@@ -1,0 +1,14 @@
+{
+  "task": "T-06",
+  "result": "PASS",
+  "browser": "Microsoft Edge / Playwright",
+  "checks": [
+    "Hidden/revealed answer, keyboard reveal, mobile 390px, sequential completion",
+    "Two independent sessions: own marks and own totals; repeat/update keeps same next card",
+    "Empty topic and login/logout protection",
+    "PostgreSQL persisted exactly 3 expected user/question rows after repeated marks"
+  ],
+  "page_errors": [],
+  "persisted_rows": 3,
+  "temporary_accounts_and_materials_removed": true
+}

@@ -4,13 +4,17 @@ from django.urls import path
 
 from .views import readiness
 from .accounts import account, register
-from learning.views import catalog, topic
+from learning.views import assessment, card, cards, cards_done, catalog, topic
 
 admin.site.site_header = "Экзаменатор — управление"
 
 urlpatterns = [
     path("", catalog, name="home"),
     path("topics/<int:pk>/", topic, name="topic"),
+    path("topics/<int:pk>/cards/", cards, name="cards"),
+    path("topics/<int:pk>/cards/done/", cards_done, name="cards_done"),
+    path("cards/<int:pk>/", card, name="card"),
+    path("cards/<int:pk>/assessment/", assessment, name="assessment"),
     path("health/", readiness, name="readiness"),
     path("admin/", admin.site.urls),
     path("accounts/register/", register, name="register"),
