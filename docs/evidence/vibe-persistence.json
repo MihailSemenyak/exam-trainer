@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "restarted": [
+    "db",
+    "web"
+  ],
+  "before": {
+    "questions": 18,
+    "user_id": 3,
+    "card_state": "known",
+    "attempt_id": 2,
+    "answered": 1,
+    "score": 1,
+    "total": 3
+  },
+  "after": {
+    "questions": 18,
+    "user_id": 3,
+    "card_state": "known",
+    "attempt_id": 2,
+    "answered": 1,
+    "score": 1,
+    "total": 3
+  }
+}

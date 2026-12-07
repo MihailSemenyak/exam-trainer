@@ -56,6 +56,19 @@ Gunicorn и WhiteNoise, запуск через Docker Compose. Valkey в это
 Тесты выполняются в отдельной тестовой PostgreSQL, данные приложения не очищаются.
 Есть проверка параллельной отправки с настоящими блокировками PostgreSQL.
 
+Дополнительные проверки обвязки:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r harness/requirements-browser.txt
+.\.venv\Scripts\python.exe harness/check_vibe_browser.py
+.\.venv\Scripts\python.exe harness/check_vibe_persistence.py
+```
+
+Браузерная проверка использует установленный Microsoft Edge и стандартные демоданные;
+проверяет desktop/mobile, регистрацию, карточки, тест и второй аккаунт. Проверка
+сохранности перезапускает контейнеры `db` и `web`. Создаваемые ими временные
+пользователи удаляются после выполнения, демоматериалы сохраняются.
+
 ## Данные и остановка
 
 ```powershell

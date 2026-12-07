@@ -1,0 +1,19 @@
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe compose config --quiet
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe compose exec -T web python manage.py check
+System check identified no issues (0 silenced).
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe compose exec -T web python manage.py makemigrations --check --dry-run
+No changes detected
+RUN: C:\Users\Михаил\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe compose exec -T web python manage.py test --noinput
+Found 22 test(s).
+Creating test database for alias 'default'...
+Got an error creating the test database: database "test_exam_vibe" already exists
+Destroying old test database for alias 'default'...
+System check identified no issues (0 silenced).
+Демоданные готовы. Добавлено вопросов: 18
+Демоданные готовы. Добавлено вопросов: 0
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 16.417s
+
+OK
+Destroying test database for alias 'default'...

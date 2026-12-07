@@ -1,8 +1,19 @@
 # Экзаменатор
 
 Лабораторная работа: разработка одного приложения двумя подходами с помощью
-Codex и собственной обвязки. Сейчас подготовлен этап настройки; приложения ещё
-не реализованы.
+Codex и собственной обвязки. Вайб-версия реализована и проверена в Docker;
+независимая SDD-версия ещё не начата.
+
+## Вайб-приложение
+
+Работающий адрес: [http://localhost:8000](http://localhost:8000).
+[Запуск, возможности и админка](vibe/README.md) · [Отчёт разработки](docs/vibe-report.md).
+
+```powershell
+.\.venv\Scripts\python.exe harness/init_env.py vibe
+.\.venv\Scripts\python.exe harness/compose.py vibe up -d --build --wait
+.\.venv\Scripts\python.exe harness/compose.py vibe exec -T web python manage.py seed_demo
+```
 
 ## Структура
 
@@ -66,5 +77,5 @@ Compose-проект `exam-harness-smoke`, проверяет SQL и кеш, з�
 Для другой ОС используйте `harness/requirements.txt` и отдельно сохраните разрешённые
 версии: Windows-зависимости из lock-файла на другой ОС не устанавливаются.
 
-Команды запуска приложений будут добавлены после их реализации.
+Команды запуска SDD-версии будут добавлены после её независимой реализации.
 

@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "browser": "Microsoft Edge (Playwright)",
+  "checks": [
+    "Desktop catalogue: 6 topics, HTTP 200, CSS loaded",
+    "Mobile catalogue: 390px, no horizontal overflow",
+    "Signup, card reveal, POST mark and persisted personal progress",
+    "Three-question quiz: two correct, one wrong, result 2/3 (67%)",
+    "Second account: zero progress, no attempts, foreign attempt returns 404",
+    "Logout/login: card state and completed result persist"
+  ],
+  "page_errors": [],
+  "generated_users_removed": true,
+  "visual_followup": {
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "decorative_card_text_overflow": false,
+    "screenshots_updated": true
+  }
+}
