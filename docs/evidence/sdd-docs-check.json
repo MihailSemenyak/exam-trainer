@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "document_check": "PASS",
+  "mcp_track": "sdd",
+  "mcp_documents_read": [
+    "spec",
+    "plan",
+    "tasks"
+  ],
+  "sha256": {
+    "spec": "b6096428c1642b84cde6ad2ef956d981a11767d82d8065868e58ce53c0d9644a",
+    "plan": "468a2168cbddac8bdf515d45a883258b61e23f5cf87e450ec22a984ca4e630ba",
+    "tasks": "bd52e035f7b1482144e9780f85e28d8c05ef4017c31724d8883f793f061a19f3"
+  },
+  "requirements": 25,
+  "quality_requirements": 8,
+  "acceptance_scenarios": 14,
+  "implementation_tasks": 17,
+  "all_implementation_tasks": "TODO",
+  "coverage": "all FR/NFR/AC referenced; no undefined references",
+  "dependencies": "no cycles or unknown tasks",
+  "forbidden_report_access": "rejected",
+  "application_check": {
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "output": "BLOCKED: sdd/manage.py not created"
+  },
+  "application_tests_run": false
+}
