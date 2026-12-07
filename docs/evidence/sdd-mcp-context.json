@@ -1,0 +1,34 @@
+[
+  {
+    "tool": "list_documents",
+    "arguments": {},
+    "content": [
+      "{\n  \"track\": \"sdd\",\n  \"documents\": [\n    {\n      \"id\": \"assignment\",\n      \"path\": \"docs/assignment.md\",\n      \"exists\": true\n    },\n    {\n      \"id\": \"brief\",\n      \"path\": \"docs/product-brief.md\",\n      \"exists\": true\n    },\n    {\n      \"id\": \"instructions\",\n      \"path\": \"sdd/AGENTS.md\",\n      \"exists\": true\n    },\n    {\n      \"id\": \"spec\",\n      \"path\": \"sdd/specs/spec.md\",\n      \"exists\": false\n    },\n    {\n      \"id\": \"plan\",\n      \"path\": \"sdd/specs/plan.md\",\n      \"exists\": false\n    },\n    {\n      \"id\": \"tasks\",\n      \"path\": \"sdd/specs/tasks.md\",\n      \"exists\": false\n    }\n  ]\n}"
+    ]
+  },
+  {
+    "tool": "project_status",
+    "arguments": {},
+    "content": [
+      "{\n  \"track\": \"sdd\",\n  \"documents\": {\n    \"assignment\": true,\n    \"brief\": true,\n    \"instructions\": true,\n    \"spec\": false,\n    \"plan\": false,\n    \"tasks\": false\n  },\n  \"implementation_present\": false\n}"
+    ]
+  },
+  {
+    "tool": "read_document",
+    "arguments": {
+      "name": "brief"
+    },
+    "content": [
+      "# Экзаменатор — общий функционал\n\nПользователь готовится к экзамену по предметам и темам. Он регистрируется,\nпросматривает карточки «вопрос — ответ», раскрывает ответ и отмечает «Знаю» или\n«Повторить». В режиме теста выбирает варианты ответов и видит итог. Прогресс\nсохраняется отдельно для каждого пользователя. Материалами управляет администратор\nчерез Django Admin. Для демонстрации есть готовый набор учебных данных.\n\nЭти сценарии общие для двух версий. Конкретные правила подсчёта, модель данных\nи критерии приёмки определяются в ходе соответствующего процесса разработки.\nЭтот документ не является предварительной SDD-спецификацией вайб-версии.\n\n"
+    ]
+  },
+  {
+    "tool": "read_document",
+    "arguments": {
+      "name": "instructions"
+    },
+    "content": [
+      "# SDD-версия\n\nРазрабатывать независимо по `../docs/product-brief.md`.\nНе читать `../vibe/`, отчёт вайб-разработки и её историю для проектирования.\nСначала создать и проверить `specs/spec.md`, затем `specs/plan.md`, затем\n`specs/tasks.md`. Только после этого реализовывать приложение.\nСтек: Django + PostgreSQL + Valkey, Docker Compose, отдельная БД и порт 8001.\nПриложение и спецификации пока не созданы.\n\n"
+    ]
+  }
+]
