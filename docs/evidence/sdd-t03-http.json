@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "http": {
+    "health": 200,
+    "admin_login": 200
+  },
+  "admin_account_created": false
+}
