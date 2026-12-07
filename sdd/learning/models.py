@@ -103,3 +103,17 @@ class CatalogEpoch(models.Model):
             models.CheckConstraint(condition=models.Q(id=1), name="catalog_epoch_singleton"),
             models.CheckConstraint(condition=models.Q(revision__gte=0), name="catalog_revision_nonnegative"),
         ]
+
+
+class DemoMaterial(models.Model):
+    """Stable seed identity; nullable references preserve edits and deletions."""
+    key = models.CharField(max_length=80, primary_key=True)
+    subject = models.ForeignKey(Subject, null=True, blank=True, on_delete=models.SET_NULL)
+    topic = models.ForeignKey(Topic, null=True, blank=True, on_delete=models.SET_NULL)
+    question = models.ForeignKey(LearningQuestion, null=True, blank=True, on_delete=models.SET_NULL)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=(
+            models.Q(subject__isnull=True, topic__isnull=True) |
+            models.Q(subject__isnull=True, question__isnull=True) |
+            models.Q(topic__isnull=True, question__isnull=True)), name="demo_reference_at_most_one")]
