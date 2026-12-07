@@ -12,5 +12,5 @@
 {% empty %}<li class="empty-state"><h3>В этой теме пока нет вопросов</h3><p>Вернитесь к каталогу и выберите другую тему.</p></li>{% endfor %}
 </ol>
 {% if questions %}<a class="button" href="{% url 'cards' topic.pk %}">Тренироваться по карточкам</a>
-<p class="notice">Проверка знаний тестом станет доступна позже.</p>{% endif %}
+<form class="assessment-actions" action="{% url 'attempt_start' topic.pk %}" method="post">{% csrf_token %}<button class="button secondary-button">Начать тест</button></form>{% endif %}
 {% endblock %}

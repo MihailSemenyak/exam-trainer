@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Результат теста · Экзаменатор{% endblock %}
+{% block body_class %}catalog-layout{% endblock %}
+{% block content %}
+<p class="wordmark">{{ attempt.topic_label }}</p><h1>Результат теста</h1>
+<p class="result-score">{{ correct }} из {{ total }} · {{ percent }}%</p>
+<h2>Разбор ответов</h2>
+{% for row in rows %}<section class="card-answer"><h3>{{ forloop.counter }}. {{ row.prompt }}</h3>
+<p>{% if row.correct %}Верно{% else %}Неверно{% endif %}</p>
+<p>Ваш ответ: {{ row.chosen }}</p><p>Правильный ответ: {{ row.answer }}</p>
+{% if row.explanation %}<p>{{ row.explanation|linebreaksbr }}</p>{% endif %}</section>{% endfor %}
+<a class="button" href="{% url 'account' %}">В личный кабинет</a>
+{% if attempt.topic_id %}<p><a href="{% url 'topic' attempt.topic_id %}">К теме</a></p>{% endif %}
+{% endblock %}

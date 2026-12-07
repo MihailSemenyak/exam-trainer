@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Тест недоступен · Экзаменатор{% endblock %}
+{% block content %}<h1>Тест пока недоступен</h1><p>{{ message }}</p>
+<a class="button" href="{% url 'topic' topic.pk %}">Вернуться к теме</a>{% endblock %}
