@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "calls": [
+    {
+      "server": "exam-harness",
+      "tool": "read_document",
+      "arguments": {
+        "name": "skill"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "exam-harness",
+      "tool": "read_document",
+      "arguments": {
+        "name": "instructions"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "exam-harness",
+      "tool": "project_status",
+      "arguments": {},
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "exam-harness",
+      "tool": "list_documents",
+      "arguments": {},
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "exam-harness",
+      "tool": "read_document",
+      "arguments": {
+        "name": "assignment"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "exam-harness",
+      "tool": "read_document",
+      "arguments": {
+        "name": "brief"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "exam-harness",
+      "tool": "read_document",
+      "arguments": {
+        "name": "setup"
+      },
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "shell_calls": 0,
+  "turn_completed": true
+}
