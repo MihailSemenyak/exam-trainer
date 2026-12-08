@@ -1,0 +1,22 @@
+{
+  "repository": "MihailSemenyak/exam-trainer",
+  "url": "https://github.com/MihailSemenyak/exam-trainer",
+  "visibility": "private",
+  "created": true,
+  "upload_status": "PENDING_GIT_AUTH",
+  "branch": "main",
+  "tags": [
+    "vibe-v1",
+    "sdd-v1"
+  ],
+  "instructor": "klimovorg",
+  "invitation_status": "PENDING_ACCEPTANCE",
+  "invitation_observed_in_github": true,
+  "observed_at_utc": "2026-12-08T17:09:03.207731+00:00",
+  "prepublication_checks": {
+    "tracked_env_secrets": false,
+    "excluded_paths_in_history": false,
+    "secret_signatures_in_history": "PASS",
+    "commits_scanned": 25
+  }
+}
