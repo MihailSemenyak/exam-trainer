@@ -4,7 +4,8 @@
 Codex и собственной обвязки. Обе реализации готовы:
 [вайб](http://localhost:8000/) и [SDD](http://localhost:8001/).
 SDD прошла T-01–T-17, 121 тест PostgreSQL/Valkey, браузер, чистую установку,
-рестарт и замеры. Ревью человека ожидается.
+рестарт и замеры. Ревью человека завершено: подтверждены пункты 1–6 в обеих версиях, замечаний нет.
+[Запись ревью](docs/human-review.md).
 [Итоговый отчёт](docs/final-report.md) · [Сравнение версий](docs/comparison.md) ·
 [Запуск SDD](sdd/README.md) · [Приёмка](docs/sdd-acceptance.md) · [Отчёт SDD](docs/sdd-report.md).
 

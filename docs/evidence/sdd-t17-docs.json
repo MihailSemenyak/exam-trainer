@@ -3,7 +3,7 @@
   "result": "PASS",
   "done_tasks": 17,
   "reports": 17,
-  "verified_local_links": 130,
+  "verified_local_links": 132,
   "python_syntax": "PASS",
-  "human_review": "PENDING"
+  "human_review": "COMPLETED"
 }

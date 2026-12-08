@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 
+from human_review import human_review_status
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -34,7 +36,7 @@ def main():
         assert evidence["result"] == "PASS", name
     result = {"task": "T-17", "result": "PASS", "done_tasks": len(states),
               "reports": len(reports), "verified_local_links": links, "python_syntax": "PASS",
-              "human_review": "PENDING"}
+              "human_review": human_review_status(ROOT)}
     (ROOT / "docs/evidence/sdd-t17-docs.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
