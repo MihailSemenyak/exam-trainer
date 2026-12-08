@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-08T17:09:03.924096+00:00",
+  "checked_at_utc": "2026-12-08T17:15:45.885727+00:00",
   "result": "PASS",
   "sdd_tests": 121,
   "vibe_tests": 22,
@@ -38,8 +38,8 @@
     },
     {
       "path": "docs/evidence/sdd-t17-docs.json",
-      "sha256": "808960c5c7c442f062f2d9a7fe7dceb14e569ca14d6366fd318f922a6a9c9ca9",
-      "modified_utc": "2026-12-08T16:44:25.828387+00:00"
+      "sha256": "c29eb7d872f2365303d4ab2bf2a3fa5674ba42b40044d0958453338ae7a12e03",
+      "modified_utc": "2026-12-08T17:15:45.293757+00:00"
     },
     {
       "path": "docs/evidence/human-review.json",

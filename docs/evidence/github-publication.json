@@ -3,7 +3,7 @@
   "url": "https://github.com/MihailSemenyak/exam-trainer",
   "visibility": "private",
   "created": true,
-  "upload_status": "PENDING_GIT_AUTH",
+  "upload_status": "PUBLISHED",
   "branch": "main",
   "tags": [
     "vibe-v1",
@@ -18,5 +18,22 @@
     "excluded_paths_in_history": false,
     "secret_signatures_in_history": "PASS",
     "commits_scanned": 25
+  },
+  "published_at_utc": "2026-12-08T17:15:18.652598+00:00",
+  "initial_uploaded_commit": "055c5058df0c08c53e9fa4194513ba0d203521ad",
+  "initial_uploaded_history_commits": 26,
+  "verified_remote_refs": {
+    "refs/heads/main": "055c5058df0c08c53e9fa4194513ba0d203521ad",
+    "refs/tags/sdd-v1": "8f85f2ef6de9ea56387581917d1d4bebbcb3348e",
+    "refs/tags/vibe-v1": "9696126314289243b72d6cba943d98a4aafaee7d",
+    "refs/tags/vibe-v1^{}": "7603313c95af462cfb3a7c5d70f5981ee02d9df6"
+  },
+  "verification": {
+    "remote_refs_match_local": true,
+    "fresh_clone": "PASS",
+    "required_paths_present": true,
+    "secret_env_and_private_paths_absent": true,
+    "commit_history_count_matches": true,
+    "tag_targets_match": true
   }
 }
