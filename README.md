@@ -1,10 +1,11 @@
 # Экзаменатор
 
 Лабораторная работа: разработка одного приложения двумя подходами с помощью
-Codex и собственной обвязки. Вайб-версия реализована и проверена в Docker;
-Для независимой SDD-версии подготовлены документы и выполнена T-01:
-каркас Django/Docker работает на [localhost:8001](http://localhost:8001).
-Учебные функции ещё не реализованы. [Документы и запуск SDD](sdd/README.md).
+Codex и собственной обвязки. Обе реализации готовы:
+[вайб](http://localhost:8000/) и [SDD](http://localhost:8001/).
+SDD прошла T-01–T-17, 121 тест PostgreSQL/Valkey, браузер, чистую установку,
+рестарт и замеры. Ревью человека ожидается.
+[Запуск SDD](sdd/README.md) · [Приёмка](docs/sdd-acceptance.md) · [Отчёт SDD](docs/sdd-report.md).
 
 ## Вайб-приложение
 
@@ -79,5 +80,15 @@ Compose-проект `exam-harness-smoke`, проверяет SQL и кеш, з�
 Для другой ОС используйте `harness/requirements.txt` и отдельно сохраните разрешённые
 версии: Windows-зависимости из lock-файла на другой ОС не устанавливаются.
 
-Команды запуска SDD-версии будут добавлены после её независимой реализации.
+## SDD-приложение
+
+```powershell
+.\.venv\Scripts\python.exe harness/init_env.py sdd
+.\.venv\Scripts\python.exe harness/compose.py sdd up -d --build --wait --wait-timeout 120
+.\.venv\Scripts\python.exe harness/compose.py sdd exec -T web python manage.py seed_demo
+.\.venv\Scripts\python.exe harness/check.py sdd
+```
+
+[Полный запуск, админка, проверки и сохранность](sdd/README.md).
+Для остановки без удаления данных: `harness/compose.py sdd stop`.
 

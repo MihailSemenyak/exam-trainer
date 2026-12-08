@@ -1,0 +1,56 @@
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[
+  {
+    "track": "setup",
+    "server": "exam-harness",
+    "tools": [
+      "list_documents",
+      "read_document",
+      "project_status"
+    ],
+    "result": "PASS"
+  },
+  {
+    "track": "vibe",
+    "server": "exam-harness",
+    "tools": [
+      "list_documents",
+      "read_document",
+      "project_status"
+    ],
+    "result": "PASS"
+  },
+  {
+    "track": "sdd",
+    "server": "exam-harness",
+    "tools": [
+      "list_documents",
+      "read_document",
+      "project_status"
+    ],
+    "result": "PASS"
+  }
+]
