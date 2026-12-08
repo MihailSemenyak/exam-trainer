@@ -1,0 +1,45 @@
+{
+  "checked_at_utc": "2026-12-08T16:32:00.236875+00:00",
+  "result": "TECHNICAL_PASS_HUMAN_REVIEW_PENDING",
+  "sdd_tests": 121,
+  "vibe_tests": 22,
+  "sdd_tasks_done": 17,
+  "browser_evidence": "PASS",
+  "fresh_browser_logs_available": true,
+  "comparison": "DONE",
+  "spec_plan_tasks_before_code": "PASS",
+  "tracked_secret_env": false,
+  "human_review": "PENDING",
+  "evidence": [
+    {
+      "path": "docs/evidence/final-sdd-tests.log",
+      "sha256": "f19dc6b5dca1dfed179c921ba260c5afbe67ebaccd4132995d0ddc57770459cf",
+      "modified_utc": "2026-12-08T16:23:06.819769+00:00"
+    },
+    {
+      "path": "docs/evidence/final-vibe-tests.log",
+      "sha256": "b30135501780c7464ca9d617d8ac06e9ded3d7abc2f733064679975cdef06684",
+      "modified_utc": "2026-12-08T16:21:44.200829+00:00"
+    },
+    {
+      "path": "docs/evidence/vibe-browser.json",
+      "sha256": "fcba7ed1ebbe22b9ba12ed837924bc0e061b4f6a3a1072628900897a34a62b77",
+      "modified_utc": "2026-12-08T16:28:45.863858+00:00"
+    },
+    {
+      "path": "docs/evidence/sdd-t14-browser.json",
+      "sha256": "a4b70f1e385301ae73a57f3c47136af86b861931284e9045ec8db71d0047ba05",
+      "modified_utc": "2026-12-08T16:30:50.594641+00:00"
+    },
+    {
+      "path": "docs/evidence/comparison-queries.json",
+      "sha256": "8c9a99b3567cc4d9971c064fbf0722b98eb6b64a8ec00fd7231f8785e345e1a7",
+      "modified_utc": "2026-12-08T16:23:14.004693+00:00"
+    },
+    {
+      "path": "docs/evidence/sdd-t17-docs.json",
+      "sha256": "0647a5f5d195a9cb426ab49b492bb4046471bbc3879a5dd12c1dbf2b44afdae2",
+      "modified_utc": "2026-12-08T16:30:53.575562+00:00"
+    }
+  ]
+}

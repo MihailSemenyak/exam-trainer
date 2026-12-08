@@ -11,12 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Runtime:
-    def __init__(self):
+    def __init__(self, track="sdd"):
+        if track not in {"sdd", "vibe"}:
+            raise ValueError("Unknown application track")
+        self.track = track
         self.docker = docker_executable()
         self.environment = docker_environment(self.docker)
 
     def compose(self, *args, timeout=180):
-        result = subprocess.run([self.docker, "compose", *args], cwd=ROOT / "sdd", env=self.environment,
+        result = subprocess.run([self.docker, "compose", *args], cwd=ROOT / self.track, env=self.environment,
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=True)
         return result.stdout.strip()
 

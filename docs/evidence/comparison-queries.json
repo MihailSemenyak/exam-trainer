@@ -1,0 +1,24 @@
+{
+  "vibe_sql_1_topic": {
+    "queries": 4,
+    "sql": [
+      "SELECT COUNT(*) AS \"__count\" FROM \"study_question\"",
+      "SELECT COUNT(*) AS \"__count\" FROM \"study_topic\"",
+      "SELECT \"study_subject\".\"id\", \"study_subject\".\"title\", \"study_subject\".\"description\" FROM \"study_subject\" ORDER BY \"study_subject\".\"title\" ASC",
+      "SELECT \"study_topic\".\"id\", \"study_topic\".\"subject_id\", \"study_topic\".\"title\", \"study_topic\".\"description\", COUNT(\"study_question\".\"id\") AS \"question_count\", \"study_subject\".\"id\", \"study_subject\".\"title\", \"study_subject\".\"description\" FROM \"study_topic\" LEFT OUTER JOIN \"study_question\" ON (\"study_topic\".\"id\" = \"study_question\".\"topic_id\") INNER JOIN \"study_subject\" ON (\"study_topic\".\"subject_id\" = \"study_subject\".\"id\") WHERE \"study_topic\".\"subject_id\" IN (1) GROUP BY \"study_topic\".\"id\", \"study_subject\".\"id\""
+    ]
+  },
+  "vibe_sql_30_topics_1000_questions": {
+    "queries": 4,
+    "sql": [
+      "SELECT COUNT(*) AS \"__count\" FROM \"study_question\"",
+      "SELECT COUNT(*) AS \"__count\" FROM \"study_topic\"",
+      "SELECT \"study_subject\".\"id\", \"study_subject\".\"title\", \"study_subject\".\"description\" FROM \"study_subject\" ORDER BY \"study_subject\".\"title\" ASC",
+      "SELECT \"study_topic\".\"id\", \"study_topic\".\"subject_id\", \"study_topic\".\"title\", \"study_topic\".\"description\", COUNT(\"study_question\".\"id\") AS \"question_count\", \"study_subject\".\"id\", \"study_subject\".\"title\", \"study_subject\".\"description\" FROM \"study_topic\" LEFT OUTER JOIN \"study_question\" ON (\"study_topic\".\"id\" = \"study_question\".\"topic_id\") INNER JOIN \"study_subject\" ON (\"study_topic\".\"subject_id\" = \"study_subject\".\"id\") WHERE \"study_topic\".\"subject_id\" IN (1) GROUP BY \"study_topic\".\"id\", \"study_subject\".\"id\""
+    ]
+  },
+  "result": "PASS",
+  "scope": "Anonymous full catalogue render; no cross-application latency claim",
+  "temporary_vibe_database_removed": true,
+  "sdd_freeze_tag": "sdd-v1"
+}

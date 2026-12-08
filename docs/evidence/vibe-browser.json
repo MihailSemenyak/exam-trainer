@@ -10,12 +10,5 @@
     "Logout/login: card state and completed result persist"
   ],
   "page_errors": [],
-  "generated_users_removed": true,
-  "visual_followup": {
-    "desktop_width": 1440,
-    "mobile_width": 390,
-    "horizontal_overflow": false,
-    "decorative_card_text_overflow": false,
-    "screenshots_updated": true
-  }
+  "generated_users_removed": true
 }
